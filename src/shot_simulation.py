@@ -1,4 +1,10 @@
-"""Shot-based quantum simulation primitives (no density matrices or statevectors)."""
+"""
+Shot-based quantum simulation primitives (Qiskit Aer Sampler, optionally with a noise model).
+
+Every quantity is estimated from measurement counts, as on hardware:
+    - fidelity to a basis state |b>: P(b) when measuring |psi(x, theta)>;
+    - overlap |<psi(x1)|psi(x2)>|^2: P(0...0) of the inversion test U(x1) U(x2)^dag.
+"""
 
 import numpy as np
 from qiskit import QuantumCircuit
@@ -23,7 +29,7 @@ def create_noise_model(
     readout_error: float = 0.0,
 ) -> Optional[NoiseModel]:
     """
-    Build a Qiskit Aer NoiseModel.
+    Build a Qiskit Aer NoiseModel; None when every noise parameter is zero (shot noise only).
 
     """
     has_noise = (
@@ -49,7 +55,7 @@ def create_noise_model(
         err_2q = depolarizing_error(depol_2q, 2)
         noise_model.add_all_qubit_quantum_error(err_2q, two_qubit_gates)
 
-    #  thermal relaxation errors 
+    #  thermal relaxation errors
     if t1 is not None and t1 > 0:
         t2_val = t2 if (t2 is not None and t2 > 0) else t1  # default T2 = T1
 
@@ -235,6 +241,41 @@ def ensemble_trace_distance_samples(
     return float(np.mean(distances))
 
 
+def kernel_matrix_from_bound_circuit(
+    circuit_with_theta: QuantumCircuit,
+    data_params: List,
+    X1: np.ndarray,
+    X2: np.ndarray,
+    sampler,
+) -> np.ndarray:
+    """Kernel K_ij = |<psi(x1_i)|psi(x2_j)>|^2 by inversion tests, theta already bound.
+
+    For X1 == X2 only the upper triangle is measured and the diagonal is set to 1.
+    """
+    is_symmetric = X1 is X2 or np.array_equal(X1, X2)
+    pairs = []
+    index_map = []
+
+    for i in range(X1.shape[0]):
+        j_range = range(i + 1, X2.shape[0]) if is_symmetric else range(X2.shape[0])
+        for j in j_range:
+            pairs.append((X1[i], X2[j]))
+            index_map.append((i, j))
+
+    overlaps = batch_inversion_test_overlaps(circuit_with_theta, data_params, pairs, sampler)
+
+    kernel = np.zeros((X1.shape[0], X2.shape[0]))
+    for (i, j), overlap in zip(index_map, overlaps):
+        kernel[i, j] = overlap
+        if is_symmetric:
+            kernel[j, i] = overlap
+
+    if is_symmetric:
+        np.fill_diagonal(kernel, 1.0)
+
+    return kernel
+
+
 def compute_kernel_matrix_shots(
     X1: np.ndarray,
     X2: np.ndarray,
@@ -247,27 +288,4 @@ def compute_kernel_matrix_shots(
     theta_params_list = list(circuit.parameters)[n_features:]
     theta_dict = {p: float(v) for p, v in zip(theta_params_list, theta_params)}
     circuit_with_theta = circuit.assign_parameters(theta_dict)
-
-    is_symmetric = X1 is X2 or np.array_equal(X1, X2)
-    pairs = []
-    index_map = []
-
-    for i in range(X1.shape[0]):
-        j_range = range(i, X2.shape[0]) if is_symmetric else range(X2.shape[0])
-        for j in j_range:
-            pairs.append((X1[i], X2[j]))
-            index_map.append((i, j))
-
-    overlaps = batch_inversion_test_overlaps(circuit_with_theta, data_params, pairs, sampler)
-
-    kernel = np.zeros((X1.shape[0], X2.shape[0]))
-    for (i, j), overlap in zip(index_map, overlaps):
-        kernel[i, j] = overlap
-        if is_symmetric and i != j:
-            kernel[j, i] = overlap
-
-    if is_symmetric:
-        kernel = (kernel + kernel.T) / 2.0
-        np.fill_diagonal(kernel, 1.0)
-
-    return kernel
+    return kernel_matrix_from_bound_circuit(circuit_with_theta, data_params, X1, X2, sampler)

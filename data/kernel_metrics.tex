@@ -1,0 +1,47 @@
+\begin{table*}[t]
+    \centering
+    \caption{Kernel-level metrics of the trained kernels and of the fixed (untrained) kernel, mean $\pm$ standard deviation over runs 1--20 and \#Layers 1--6. KTA: kernel-target alignment on the training and test splits; off-diagonal mean and variance of the test kernel (concentration); margin $1/\|w\|$ of an SVM with $C=1$ fit on train+val.}
+    \label{tab:kernel_metrics}
+    \resizebox{.99\textwidth}{!}{
+    \begin{tabular}{llccccc}
+    \toprule
+    \textbf{Dataset} & \textbf{Kernel} & \textbf{KTA (train)} & \textbf{KTA (test)} & \textbf{Off-diagonal mean} & \textbf{Off-diagonal variance} & \textbf{SVM margin (C = 1)} \\
+    \midrule
+    \multirow{5}{*}{Moons}
+     & Fixed & $0.087 \pm 0.041$ & $0.087 \pm 0.046$ & $0.435 \pm 0.038$ & $0.0657 \pm 0.0060$ & $0.205 \pm 0.038$ \\
+     & $\mathcal{L}_{\rm{DL}}$ & $0.523 \pm 0.057$ & $0.469 \pm 0.065$ & $0.375 \pm 0.042$ & $0.0993 \pm 0.0175$ & $0.312 \pm 0.047$ \\
+     & $\mathcal{L}_{\rm{ML}}$ & $0.411 \pm 0.112$ & $0.371 \pm 0.096$ & $0.411 \pm 0.072$ & $0.0921 \pm 0.0191$ & $0.287 \pm 0.069$ \\
+     & $\mathcal{L}_{\rm{LLL}}$ & $0.412 \pm 0.116$ & $0.376 \pm 0.102$ & $0.411 \pm 0.076$ & $0.0857 \pm 0.0183$ & $0.289 \pm 0.049$ \\
+     & $\mathcal{L}_{\rm{KTA}}$ & $0.527 \pm 0.051$ & $0.468 \pm 0.057$ & $0.332 \pm 0.029$ & $0.0878 \pm 0.0133$ & $0.303 \pm 0.032$ \\
+    \midrule
+    \multirow{5}{*}{Circles}
+     & Fixed & $0.048 \pm 0.025$ & $0.049 \pm 0.023$ & $0.528 \pm 0.062$ & $0.0521 \pm 0.0091$ & $0.176 \pm 0.022$ \\
+     & $\mathcal{L}_{\rm{DL}}$ & $0.472 \pm 0.054$ & $0.425 \pm 0.055$ & $0.364 \pm 0.038$ & $0.0845 \pm 0.0116$ & $0.289 \pm 0.029$ \\
+     & $\mathcal{L}_{\rm{ML}}$ & $0.333 \pm 0.116$ & $0.297 \pm 0.109$ & $0.437 \pm 0.082$ & $0.0831 \pm 0.0155$ & $0.267 \pm 0.060$ \\
+     & $\mathcal{L}_{\rm{LLL}}$ & $0.332 \pm 0.106$ & $0.296 \pm 0.100$ & $0.406 \pm 0.080$ & $0.0716 \pm 0.0136$ & $0.246 \pm 0.041$ \\
+     & $\mathcal{L}_{\rm{KTA}}$ & $0.484 \pm 0.054$ & $0.435 \pm 0.054$ & $0.322 \pm 0.023$ & $0.0774 \pm 0.0097$ & $0.282 \pm 0.024$ \\
+    \midrule
+    \multirow{5}{*}{Gaussian}
+     & Fixed & $0.047 \pm 0.015$ & $0.047 \pm 0.015$ & $0.626 \pm 0.081$ & $0.0398 \pm 0.0100$ & $0.160 \pm 0.015$ \\
+     & $\mathcal{L}_{\rm{DL}}$ & $0.328 \pm 0.051$ & $0.306 \pm 0.046$ & $0.429 \pm 0.040$ & $0.0861 \pm 0.0092$ & $0.248 \pm 0.024$ \\
+     & $\mathcal{L}_{\rm{ML}}$ & $0.236 \pm 0.064$ & $0.218 \pm 0.054$ & $0.386 \pm 0.064$ & $0.0765 \pm 0.0093$ & $0.209 \pm 0.042$ \\
+     & $\mathcal{L}_{\rm{LLL}}$ & $0.216 \pm 0.061$ & $0.201 \pm 0.050$ & $0.402 \pm 0.069$ & $0.0742 \pm 0.0076$ & $0.198 \pm 0.019$ \\
+     & $\mathcal{L}_{\rm{KTA}}$ & $0.344 \pm 0.054$ & $0.313 \pm 0.046$ & $0.321 \pm 0.027$ & $0.0702 \pm 0.0055$ & $0.229 \pm 0.018$ \\
+    \midrule
+    \multirow{5}{*}{Breast cancer}
+     & Fixed & $0.068 \pm 0.014$ & $0.073 \pm 0.016$ & $0.490 \pm 0.112$ & $0.0448 \pm 0.0071$ & $0.136 \pm 0.011$ \\
+     & $\mathcal{L}_{\rm{DL}}$ & $0.357 \pm 0.041$ & $0.359 \pm 0.045$ & $0.396 \pm 0.089$ & $0.1051 \pm 0.0261$ & $0.226 \pm 0.041$ \\
+     & $\mathcal{L}_{\rm{ML}}$ & $0.221 \pm 0.086$ & $0.228 \pm 0.086$ & $0.386 \pm 0.127$ & $0.0733 \pm 0.0211$ & $0.171 \pm 0.031$ \\
+     & $\mathcal{L}_{\rm{LLL}}$ & $0.233 \pm 0.091$ & $0.241 \pm 0.088$ & $0.384 \pm 0.148$ & $0.0673 \pm 0.0218$ & $0.176 \pm 0.035$ \\
+     & $\mathcal{L}_{\rm{KTA}}$ & $0.399 \pm 0.058$ & $0.384 \pm 0.053$ & $0.243 \pm 0.057$ & $0.0623 \pm 0.0179$ & $0.193 \pm 0.025$ \\
+    \midrule
+    \multirow{5}{*}{Fashion-MNIST}
+     & Fixed & $0.244 \pm 0.089$ & $0.231 \pm 0.089$ & $0.437 \pm 0.150$ & $0.0640 \pm 0.0135$ & $0.187 \pm 0.017$ \\
+     & $\mathcal{L}_{\rm{DL}}$ & $0.474 \pm 0.049$ & $0.444 \pm 0.043$ & $0.312 \pm 0.092$ & $0.0977 \pm 0.0262$ & $0.233 \pm 0.036$ \\
+     & $\mathcal{L}_{\rm{ML}}$ & $0.302 \pm 0.100$ & $0.287 \pm 0.096$ & $0.297 \pm 0.158$ & $0.0664 \pm 0.0220$ & $0.181 \pm 0.028$ \\
+     & $\mathcal{L}_{\rm{LLL}}$ & $0.307 \pm 0.104$ & $0.290 \pm 0.099$ & $0.298 \pm 0.159$ & $0.0627 \pm 0.0193$ & $0.183 \pm 0.026$ \\
+     & $\mathcal{L}_{\rm{KTA}}$ & $0.490 \pm 0.049$ & $0.463 \pm 0.037$ & $0.234 \pm 0.055$ & $0.0790 \pm 0.0192$ & $0.217 \pm 0.027$ \\
+    \bottomrule
+    \end{tabular}
+    }
+\end{table*}

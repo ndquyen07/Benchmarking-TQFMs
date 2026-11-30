@@ -1,0 +1,27 @@
+\begin{table}[t]
+    \centering
+    \caption{Test accuracy (mean $\pm$ standard deviation over runs 1--20) of ML and LLL trained with COBYLA and with Adam (learning rate 0.01, 1000 steps, exact parameter-shift gradients), from the same initial parameters and target states. Bold: the two optimizers differ (exact Wilcoxon signed-rank test, Holm-corrected over the 20 cells, $\alpha = 0.05$); the bold entry is the higher one.}
+    \label{tab:adam_vs_cobyla}
+    \begin{tabular}{llcccc}
+        \toprule
+        & & \multicolumn{2}{c}{ML} & \multicolumn{2}{c}{LLL} \\
+        \cmidrule(lr){3-4} \cmidrule(lr){5-6}
+        Dataset & \#Layers & COBYLA & Adam & COBYLA & Adam \\
+        \midrule
+        Moons & 1 & 0.946 $\pm$ 0.052 & 0.962 $\pm$ 0.036 & 0.953 $\pm$ 0.054 & 0.957 $\pm$ 0.053 \\
+         & 2 & 0.961 $\pm$ 0.035 & 0.967 $\pm$ 0.026 & 0.975 $\pm$ 0.020 & 0.973 $\pm$ 0.016 \\
+        \midrule
+        Circles & 1 & 0.873 $\pm$ 0.104 & 0.960 $\pm$ 0.036 & 0.921 $\pm$ 0.094 & 0.967 $\pm$ 0.035 \\
+         & 2 & 0.946 $\pm$ 0.075 & 0.964 $\pm$ 0.035 & 0.975 $\pm$ 0.025 & 0.970 $\pm$ 0.031 \\
+        \midrule
+        Gaussian & 1 & 0.879 $\pm$ 0.104 & 0.918 $\pm$ 0.078 & 0.950 $\pm$ 0.030 & 0.945 $\pm$ 0.028 \\
+         & 2 & 0.939 $\pm$ 0.030 & 0.948 $\pm$ 0.023 & 0.944 $\pm$ 0.021 & 0.948 $\pm$ 0.022 \\
+        \midrule
+        Breast cancer & 1 & 0.938 $\pm$ 0.019 & 0.940 $\pm$ 0.016 & 0.932 $\pm$ 0.021 & 0.940 $\pm$ 0.015 \\
+         & 2 & 0.936 $\pm$ 0.018 & 0.931 $\pm$ 0.044 & 0.939 $\pm$ 0.014 & 0.938 $\pm$ 0.018 \\
+        \midrule
+        Fashion-MNIST & 1 & 0.945 $\pm$ 0.019 & 0.940 $\pm$ 0.015 & 0.944 $\pm$ 0.013 & 0.950 $\pm$ 0.015 \\
+         & 2 & 0.942 $\pm$ 0.018 & 0.941 $\pm$ 0.017 & 0.946 $\pm$ 0.021 & 0.941 $\pm$ 0.021 \\
+        \bottomrule
+    \end{tabular}
+\end{table}

@@ -1,0 +1,59 @@
+\begin{table*}[t]
+    \centering
+    \caption{Classification accuracy for different datasets, loss functions, and \#Layers. Results are reported as mean $\pm$ standard deviation over 20 independent runs. SVM (RBF): classical support vector machine with a radial basis function kernel, independent of \#Layers. Fixed kernel: fidelity kernel of the same circuit without trainable parameters (rotation angles equal to the features). Bold: best loss function in each column.}
+    \label{tab:accuracy_datasets}
+    \resizebox{.99\textwidth}{!}{
+    \begin{tabular}{llllllll}
+    \toprule
+     &  & \multicolumn{6}{c}{\textbf{Mean accuracy} $\pm$ \textbf{STD}} \\
+    \cmidrule(lr){3-8}
+    \textbf{Dataset} & \textbf{Method} & \textbf{\#Layers = 1} & \textbf{\#Layers = 2} & \textbf{\#Layers = 3} & \textbf{\#Layers = 4} & \textbf{\#Layers = 5} & \textbf{\#Layers = 6} \\
+    \midrule
+    \multirow{6}{*}{moons}
+     & SVM (RBF)                & \multicolumn{6}{c}{$0.98 \pm 0.01$} \\
+     & Fixed kernel             & $0.98 \pm 0.01$ & $0.88 \pm 0.03$ & $0.91 \pm 0.03$ & $0.86 \pm 0.04$ & $0.71 \pm 0.05$ & $0.82 \pm 0.03$ \\
+    \cmidrule(lr){2-8}
+     & $\mathcal{L}_{\rm{DL}}$  & $0.97 \pm 0.04$ & $0.97 \pm 0.01$ & $0.98 \pm 0.02$ & $0.97 \pm 0.02$ & $0.97 \pm 0.02$ & $\bm{0.97 \pm 0.02}$ \\
+     & $\mathcal{L}_{\rm{ML}}$  & $0.95 \pm 0.05$ & $0.96 \pm 0.03$ & $0.96 \pm 0.04$ & $0.97 \pm 0.02$ & $0.96 \pm 0.03$ & $\bm{0.97 \pm 0.02}$ \\
+     & $\mathcal{L}_{\rm{LLL}}$ & $0.95 \pm 0.05$ & $0.98 \pm 0.02$ & $0.97 \pm 0.02$ & $0.97 \pm 0.02$ & $\bm{0.97 \pm 0.01}$ & $0.96 \pm 0.03$ \\
+     & $\mathcal{L}_{\rm{KTA}}$ & $\bm{0.98 \pm 0.01}$ & $\bm{0.98 \pm 0.01}$ & $\bm{0.98 \pm 0.01}$ & $0.97 \pm 0.02$ & $\bm{0.97 \pm 0.01}$ & $\bm{0.97 \pm 0.02}$ \\
+    \midrule
+    \multirow{6}{*}{circles}
+     & SVM (RBF)                & \multicolumn{6}{c}{$0.99 \pm 0.01$} \\
+     & Fixed kernel             & $0.99 \pm 0.01$ & $0.97 \pm 0.02$ & $0.97 \pm 0.02$ & $0.92 \pm 0.03$ & $0.79 \pm 0.04$ & $0.82 \pm 0.03$ \\
+    \cmidrule(lr){2-8}
+     & $\mathcal{L}_{\rm{DL}}$  & $\bm{0.99 \pm 0.01}$ & $0.98 \pm 0.02$ & $0.98 \pm 0.01$ & $\bm{0.98 \pm 0.01}$ & $0.98 \pm 0.02$ & $0.97 \pm 0.02$ \\
+     & $\mathcal{L}_{\rm{ML}}$  & $0.87 \pm 0.10$ & $0.95 \pm 0.07$ & $0.97 \pm 0.02$ & $0.97 \pm 0.03$ & $0.97 \pm 0.02$ & $0.97 \pm 0.02$ \\
+     & $\mathcal{L}_{\rm{LLL}}$ & $0.92 \pm 0.09$ & $0.97 \pm 0.02$ & $0.98 \pm 0.02$ & $0.97 \pm 0.03$ & $0.97 \pm 0.02$ & $0.96 \pm 0.02$ \\
+     & $\mathcal{L}_{\rm{KTA}}$ & $\bm{0.99 \pm 0.01}$ & $\bm{0.98 \pm 0.01}$ & $\bm{0.99 \pm 0.01}$ & $0.97 \pm 0.02$ & $\bm{0.98 \pm 0.01}$ & $\bm{0.98 \pm 0.02}$ \\
+    \midrule
+    \multirow{6}{*}{gaussian}
+     & SVM (RBF)                & \multicolumn{6}{c}{$0.97 \pm 0.01$} \\
+     & Fixed kernel             & $0.97 \pm 0.01$ & $0.96 \pm 0.02$ & $0.94 \pm 0.02$ & $0.89 \pm 0.04$ & $0.83 \pm 0.05$ & $0.81 \pm 0.03$ \\
+    \cmidrule(lr){2-8}
+     & $\mathcal{L}_{\rm{DL}}$  & $\bm{0.95 \pm 0.01}$ & $\bm{0.95 \pm 0.02}$ & $0.94 \pm 0.03$ & $\bm{0.95 \pm 0.02}$ & $\bm{0.94 \pm 0.01}$ & $\bm{0.95 \pm 0.02}$ \\
+     & $\mathcal{L}_{\rm{ML}}$  & $0.88 \pm 0.10$ & $0.94 \pm 0.03$ & $0.94 \pm 0.03$ & $0.94 \pm 0.03$ & $0.93 \pm 0.03$ & $0.94 \pm 0.03$ \\
+     & $\mathcal{L}_{\rm{LLL}}$ & $0.95 \pm 0.03$ & $0.94 \pm 0.02$ & $\bm{0.95 \pm 0.02}$ & $0.94 \pm 0.02$ & $0.94 \pm 0.03$ & $0.94 \pm 0.02$ \\
+     & $\mathcal{L}_{\rm{KTA}}$ & $0.95 \pm 0.02$ & $0.95 \pm 0.03$ & $0.94 \pm 0.03$ & $0.94 \pm 0.02$ & $0.94 \pm 0.02$ & $0.94 \pm 0.02$ \\
+    \midrule
+    \multirow{6}{*}{breast cancer}
+     & SVM (RBF)                & \multicolumn{6}{c}{$0.96 \pm 0.01$} \\
+     & Fixed kernel             & $0.95 \pm 0.01$ & $0.95 \pm 0.01$ & $0.94 \pm 0.01$ & $0.93 \pm 0.02$ & $0.93 \pm 0.01$ & $0.92 \pm 0.02$ \\
+    \cmidrule(lr){2-8}
+     & $\mathcal{L}_{\rm{DL}}$  & $\bm{0.95 \pm 0.01}$ & $\bm{0.95 \pm 0.01}$ & $\bm{0.95 \pm 0.02}$ & $\bm{0.95 \pm 0.02}$ & $0.94 \pm 0.02$ & $\bm{0.95 \pm 0.02}$ \\
+     & $\mathcal{L}_{\rm{ML}}$  & $0.94 \pm 0.02$ & $0.94 \pm 0.02$ & $0.93 \pm 0.02$ & $0.93 \pm 0.02$ & $0.93 \pm 0.02$ & $0.94 \pm 0.02$ \\
+     & $\mathcal{L}_{\rm{LLL}}$ & $0.93 \pm 0.02$ & $0.94 \pm 0.01$ & $0.94 \pm 0.02$ & $0.93 \pm 0.02$ & $\bm{0.94 \pm 0.01}$ & $0.93 \pm 0.02$ \\
+     & $\mathcal{L}_{\rm{KTA}}$ & $\bm{0.95 \pm 0.01}$ & $0.94 \pm 0.01$ & $0.94 \pm 0.01$ & $0.94 \pm 0.01$ & $\bm{0.94 \pm 0.01}$ & $0.94 \pm 0.02$ \\
+    \midrule
+    \multirow{6}{*}{Fashion-MNIST}
+     & SVM (RBF)                & \multicolumn{6}{c}{$0.95 \pm 0.01$} \\
+     & Fixed kernel             & $0.95 \pm 0.01$ & $0.95 \pm 0.01$ & $0.95 \pm 0.02$ & $0.95 \pm 0.02$ & $0.95 \pm 0.02$ & $0.95 \pm 0.02$ \\
+    \cmidrule(lr){2-8}
+     & $\mathcal{L}_{\rm{DL}}$  & $0.94 \pm 0.02$ & $\bm{0.95 \pm 0.02}$ & $\bm{0.95 \pm 0.02}$ & $\bm{0.95 \pm 0.01}$ & $0.95 \pm 0.02$ & $0.95 \pm 0.02$ \\
+     & $\mathcal{L}_{\rm{ML}}$  & $\bm{0.95 \pm 0.02}$ & $0.94 \pm 0.02$ & $0.94 \pm 0.02$ & $0.95 \pm 0.02$ & $0.95 \pm 0.02$ & $0.95 \pm 0.02$ \\
+     & $\mathcal{L}_{\rm{LLL}}$ & $0.94 \pm 0.01$ & $\bm{0.95 \pm 0.02}$ & $\bm{0.95 \pm 0.02}$ & $0.95 \pm 0.02$ & $0.95 \pm 0.02$ & $0.95 \pm 0.02$ \\
+     & $\mathcal{L}_{\rm{KTA}}$ & $\bm{0.95 \pm 0.02}$ & $\bm{0.95 \pm 0.02}$ & $\bm{0.95 \pm 0.02}$ & $0.95 \pm 0.02$ & $0.95 \pm 0.02$ & $\bm{0.95 \pm 0.01}$ \\
+    \bottomrule
+    \end{tabular}
+    }
+\end{table*}

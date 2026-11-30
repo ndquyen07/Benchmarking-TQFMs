@@ -1,6 +1,87 @@
 from qiskit import QuantumCircuit
 from qiskit.circuit import ParameterVector
 
+class FixCircuit:
+    """Class to create fixed quantum circuits that depend only on data x."""
+
+    @staticmethod
+    def Universal_circuit(num_qubits, depth) -> QuantumCircuit:
+        qc = QuantumCircuit(num_qubits)
+
+        data_params = ParameterVector('x', length=num_qubits)
+
+        for _ in range(depth):
+            for i in range(num_qubits):
+                qc.rz(data_params[i], i)
+            for i in range(num_qubits):
+                qc.ry(data_params[i], i)
+            for i in range(num_qubits):
+                qc.rz(data_params[i], i)
+            for i in range(num_qubits - 1):
+                qc.cx(i, i + 1)
+        return qc
+
+
+    @staticmethod
+    def TwoLocal_circuit(num_qubits, depth) -> QuantumCircuit:
+        qc = QuantumCircuit(num_qubits)
+
+        data_params = ParameterVector('x', length=num_qubits)
+
+        for i in range(num_qubits):
+            qc.ry(data_params[i], i)
+        for i in range(num_qubits):
+            qc.rz(data_params[i], i)
+
+        for _ in range(depth):
+            for i in range(num_qubits - 1):
+                qc.cz(i, i + 1)
+            for i in range(num_qubits):
+                qc.ry(data_params[i], i)
+            for i in range(num_qubits):
+                qc.rz(data_params[i], i)
+        return qc
+
+
+    @staticmethod
+    def RealAmplitudes_circuit(num_qubits, depth) -> QuantumCircuit:
+        qc = QuantumCircuit(num_qubits)
+
+        data_params = ParameterVector('x', length=num_qubits)
+
+        for i in range(num_qubits):
+            qc.ry(data_params[i], i)
+
+        for _ in range(depth):
+            for i in range(num_qubits - 1):
+                qc.cx(i, i + 1)
+            for i in range(num_qubits):
+                qc.ry(data_params[i], i)
+
+        return qc
+
+
+    @staticmethod
+    def EfficientSU2_circuit(num_qubits, depth) -> QuantumCircuit:
+        qc = QuantumCircuit(num_qubits)
+
+        data_params = ParameterVector('x', length=num_qubits)
+
+        for i in range(num_qubits):
+            qc.ry(data_params[i], i)
+        for i in range(num_qubits):
+            qc.rz(data_params[i], i)
+
+        for _ in range(depth):
+            for i in range(num_qubits - 1):
+                qc.cx(i, i + 1)
+            for i in range(num_qubits):
+                qc.ry(data_params[i], i)
+            for i in range(num_qubits):
+                qc.rz(data_params[i], i)
+        return qc
+
+
 class ParametrizedCircuit:
     """Class to create parameterized quantum circuits (ansatz)."""
 
@@ -125,3 +206,4 @@ class ParametrizedCircuit:
                 param_idx += 2
         return qc
     
+

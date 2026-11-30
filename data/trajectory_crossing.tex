@@ -1,0 +1,36 @@
+\begin{table}[t]
+    \centering
+    \caption{Share of runs whose inter-class overlap rises above its initial value by more than $\tau=0.02$ (crossing), share of crossing runs whose overlap ends within $\tau$ of its initial value (escaped) and share of runs whose overlap ends more than $\tau$ above it (trapped), pooled over the three datasets (50 runs each). $p$: paired McNemar test, $\mathcal{L}_{\rm{ML}}$ vs $\mathcal{L}_{\rm{LLL}}$.}
+    \label{tab:crossing}
+    \resizebox{\linewidth}{!}{
+    \begin{tabular}{llccccc}
+    \toprule
+    \textbf{\#Layers} & \textbf{Loss} & \textbf{Crossing} & \textbf{Escaped} & \textbf{Trapped} & $p$ (crossing) & $p$ (trapped) \\
+    \midrule
+    \multirow{3}{*}{1} & $\mathcal{L}_{\rm{DL}}$ & 5\% & 100\% & 0\% &  &  \\
+     & $\mathcal{L}_{\rm{ML}}$ & 57\% & 65\% & 20\% &  &  \\
+     & $\mathcal{L}_{\rm{LLL}}$ & 43\% & 62\% & 16\% & $<$0.001 & 0.392 \\
+    \midrule
+    \multirow{3}{*}{2} & $\mathcal{L}_{\rm{DL}}$ & 7\% & 100\% & 0\% &  &  \\
+     & $\mathcal{L}_{\rm{ML}}$ & 54\% & 93\% & 4\% &  &  \\
+     & $\mathcal{L}_{\rm{LLL}}$ & 53\% & 96\% & 2\% & 1.000 & 0.508 \\
+    \midrule
+    \multirow{3}{*}{3} & $\mathcal{L}_{\rm{DL}}$ & 1\% & 100\% & 0\% &  &  \\
+     & $\mathcal{L}_{\rm{ML}}$ & 42\% & 100\% & 0\% &  &  \\
+     & $\mathcal{L}_{\rm{LLL}}$ & 47\% & 99\% & 1\% & 0.215 & 1.000 \\
+    \midrule
+    \multirow{3}{*}{4} & $\mathcal{L}_{\rm{DL}}$ & 3\% & 100\% & 0\% &  &  \\
+     & $\mathcal{L}_{\rm{ML}}$ & 45\% & 100\% & 0\% &  &  \\
+     & $\mathcal{L}_{\rm{LLL}}$ & 47\% & 100\% & 0\% & 0.875 & 1.000 \\
+    \midrule
+    \multirow{3}{*}{5} & $\mathcal{L}_{\rm{DL}}$ & 8\% & 100\% & 0\% &  &  \\
+     & $\mathcal{L}_{\rm{ML}}$ & 44\% & 100\% & 0\% &  &  \\
+     & $\mathcal{L}_{\rm{LLL}}$ & 50\% & 100\% & 0\% & 0.150 & 1.000 \\
+    \midrule
+    \multirow{3}{*}{6} & $\mathcal{L}_{\rm{DL}}$ & 5\% & 100\% & 0\% &  &  \\
+     & $\mathcal{L}_{\rm{ML}}$ & 44\% & 100\% & 0\% &  &  \\
+     & $\mathcal{L}_{\rm{LLL}}$ & 43\% & 100\% & 0\% & 1.000 & 1.000 \\
+    \bottomrule
+    \end{tabular}
+    }
+\end{table}

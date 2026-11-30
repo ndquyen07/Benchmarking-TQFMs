@@ -1,18 +1,7 @@
-# ---- Kept locally, not published ---------------------------------------------
-# Experiment outputs (models, init thetas, accuracy summaries)
+# Raw results (too large for GitHub)
 results_*/
 
-# Local test scripts and their scratch output
-smoke_test.py
-test_spsa.py
-smoke_results/
-
-# SLURM logs, in case a job writes them next to the scripts
-slurm-*.out
-slurm-*.err
-logs/
-
-# ---- Python ------------------------------------------------------------------
+# Python
 __pycache__/
 *.py[cod]
 *$py.class
@@ -24,23 +13,25 @@ build/
 eggs/
 *.egg
 
-# ---- Jupyter -----------------------------------------------------------------
+# Jupyter Notebook
 .ipynb_checkpoints/
 
-# ---- Environments ------------------------------------------------------------
+# Environment
 .env
-.venv/
-venv/
+.venv
 env/
+venv/
 ENV/
 
-# ---- Editors / tools ---------------------------------------------------------
+# IDE
 .idea/
 .vscode/
 *.swp
 *.swo
 
-# ---- OS ----------------------------------------------------------------------
+# OS
 .DS_Store
 Thumbs.db
-desktop.ini
+
+# Data (uncomment if you want to exclude data folder)
+# data/

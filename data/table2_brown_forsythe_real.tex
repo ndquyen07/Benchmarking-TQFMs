@@ -1,0 +1,28 @@
+\begin{table*}[t]
+    \centering
+    \caption{Two-sided extended Brown--Forsythe tests for paired samples (paired $t$-test on absolute deviations from the median) comparing the dispersion of the test accuracies in Table~\ref{tab:accuracy_datasets}. Entries are ratios of mean absolute deviations between the two loss functions (below 1: first loss more stable) with Holm-adjusted $p$-values (over all tests) in parentheses. $^{*}p<0.05$, $^{**}p<0.01$, $^{***}p<0.001$.}
+    \label{tab:brown_forsythe_real}
+    \resizebox{.99\textwidth}{!}{
+    \begin{tabular}{llcccccc}
+    \toprule
+    \textbf{Dataset} & \textbf{Comparison} & \textbf{\#Layers = 1} & \textbf{\#Layers = 2} & \textbf{\#Layers = 3} & \textbf{\#Layers = 4} & \textbf{\#Layers = 5} & \textbf{\#Layers = 6} \\
+    \midrule
+    \multirow{6}{*}{breast_cancer}
+     & $\mathcal{L}_{\rm{LLL}}$ vs $\mathcal{L}_{\rm{ML}}$ & $0.98$ ($1.000$) & $0.74$ ($1.000$) & $1.14$ ($1.000$) & $1.03$ ($1.000$) & $0.70$ ($1.000$) & $1.07$ ($1.000$) \\
+     & $\mathcal{L}_{\rm{LLL}}$ vs $\mathcal{L}_{\rm{DL}}$ & $1.37$ ($1.000$) & $0.85$ ($1.000$) & $1.08$ ($1.000$) & $1.48$ ($1.000$) & $0.69$ ($1.000$) & $1.28$ ($1.000$) \\
+     & $\mathcal{L}_{\rm{DL}}$ vs $\mathcal{L}_{\rm{ML}}$ & $0.72$ ($1.000$) & $0.87$ ($1.000$) & $1.06$ ($1.000$) & $0.70$ ($1.000$) & $1.02$ ($1.000$) & $0.84$ ($1.000$) \\
+     & $\mathcal{L}_{\rm{KTA}}$ vs $\mathcal{L}_{\rm{DL}}$ & $1.09$ ($1.000$) & $0.83$ ($1.000$) & $0.94$ ($1.000$) & $0.98$ ($1.000$) & $0.47$ ($0.955$) & $1.04$ ($1.000$) \\
+     & $\mathcal{L}_{\rm{KTA}}$ vs $\mathcal{L}_{\rm{ML}}$ & $0.78$ ($1.000$) & $0.72$ ($1.000$) & $1.00$ ($1.000$) & $0.68$ ($1.000$) & $0.47$ ($1.000$) & $0.87$ ($1.000$) \\
+     & $\mathcal{L}_{\rm{KTA}}$ vs $\mathcal{L}_{\rm{LLL}}$ & $0.80$ ($1.000$) & $0.97$ ($1.000$) & $0.88$ ($1.000$) & $0.66$ ($1.000$) & $0.67$ ($1.000$) & $0.82$ ($1.000$) \\
+    \midrule
+    \multirow{6}{*}{fashion_mnist}
+     & $\mathcal{L}_{\rm{LLL}}$ vs $\mathcal{L}_{\rm{ML}}$ & $0.70$ ($1.000$) & $1.18$ ($1.000$) & $1.05$ ($1.000$) & $1.06$ ($1.000$) & $0.98$ ($1.000$) & $0.84$ ($1.000$) \\
+     & $\mathcal{L}_{\rm{LLL}}$ vs $\mathcal{L}_{\rm{DL}}$ & $0.55$ ($0.455$) & $1.18$ ($1.000$) & $1.13$ ($1.000$) & $1.09$ ($1.000$) & $1.02$ ($1.000$) & $0.86$ ($1.000$) \\
+     & $\mathcal{L}_{\rm{DL}}$ vs $\mathcal{L}_{\rm{ML}}$ & $1.28$ ($1.000$) & $1.00$ ($1.000$) & $0.93$ ($1.000$) & $0.98$ ($1.000$) & $0.96$ ($1.000$) & $0.98$ ($1.000$) \\
+     & $\mathcal{L}_{\rm{KTA}}$ vs $\mathcal{L}_{\rm{DL}}$ & $0.65$ ($1.000$) & $1.12$ ($1.000$) & $1.12$ ($1.000$) & $1.17$ ($1.000$) & $1.02$ ($1.000$) & $0.86$ ($1.000$) \\
+     & $\mathcal{L}_{\rm{KTA}}$ vs $\mathcal{L}_{\rm{ML}}$ & $0.83$ ($1.000$) & $1.12$ ($1.000$) & $1.04$ ($1.000$) & $1.15$ ($1.000$) & $0.98$ ($1.000$) & $0.84$ ($1.000$) \\
+     & $\mathcal{L}_{\rm{KTA}}$ vs $\mathcal{L}_{\rm{LLL}}$ & $1.18$ ($1.000$) & $0.95$ ($1.000$) & $0.98$ ($1.000$) & $1.08$ ($1.000$) & $1.00$ ($1.000$) & $1.00$ ($1.000$) \\
+    \bottomrule
+    \end{tabular}
+    }
+\end{table*}

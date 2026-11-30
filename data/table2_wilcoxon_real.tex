@@ -1,0 +1,28 @@
+\begin{table*}[t]
+    \centering
+    \caption{Two-sided Wilcoxon signed-rank tests on the paired test accuracies of Table~\ref{tab:accuracy_datasets}. Entries are Holm-adjusted $p$-values (over all tests) with the matched-pairs rank-biserial correlation in parentheses (positive: first loss more accurate). $^{*}p<0.05$, $^{**}p<0.01$, $^{***}p<0.001$.}
+    \label{tab:wilcoxon_real}
+    \resizebox{.99\textwidth}{!}{
+    \begin{tabular}{llcccccc}
+    \toprule
+    \textbf{Dataset} & \textbf{Comparison} & \textbf{\#Layers = 1} & \textbf{\#Layers = 2} & \textbf{\#Layers = 3} & \textbf{\#Layers = 4} & \textbf{\#Layers = 5} & \textbf{\#Layers = 6} \\
+    \midrule
+    \multirow{6}{*}{breast_cancer}
+     & $\mathcal{L}_{\rm{LLL}}$ vs $\mathcal{L}_{\rm{ML}}$ & $1.000$ ($-0.29$) & $1.000$ ($+0.35$) & $1.000$ ($+0.18$) & $1.000$ ($+0.27$) & $1.000$ ($+0.29$) & $1.000$ ($-0.26$) \\
+     & $\mathcal{L}_{\rm{LLL}}$ vs $\mathcal{L}_{\rm{DL}}$ & $0.054$ ($-0.82$) & $0.088$ ($-0.81$) & $1.000$ ($-0.52$) & $0.226$ ($-0.77$) & $1.000$ ($-0.22$) & $0.172$ ($-0.75$) \\
+     & $\mathcal{L}_{\rm{DL}}$ vs $\mathcal{L}_{\rm{ML}}$ & $0.038^{*}$ ($+0.88$) & $0.019^{*}$ ($+0.89$) & $0.661$ ($+0.75$) & $0.004^{**}$ ($+0.95$) & $1.000$ ($+0.51$) & $1.000$ ($+0.54$) \\
+     & $\mathcal{L}_{\rm{KTA}}$ vs $\mathcal{L}_{\rm{DL}}$ & $1.000$ ($-0.45$) & $1.000$ ($-0.49$) & $1.000$ ($-0.50$) & $1.000$ ($-0.65$) & $1.000$ ($-0.05$) & $1.000$ ($-0.51$) \\
+     & $\mathcal{L}_{\rm{KTA}}$ vs $\mathcal{L}_{\rm{ML}}$ & $1.000$ ($+0.62$) & $1.000$ ($+0.47$) & $1.000$ ($+0.33$) & $0.462$ ($+0.66$) & $1.000$ ($+0.38$) & $1.000$ ($+0.09$) \\
+     & $\mathcal{L}_{\rm{KTA}}$ vs $\mathcal{L}_{\rm{LLL}}$ & $1.000$ ($+0.53$) & $1.000$ ($+0.31$) & $1.000$ ($-0.07$) & $1.000$ ($+0.48$) & $1.000$ ($+0.16$) & $1.000$ ($+0.20$) \\
+    \midrule
+    \multirow{6}{*}{fashion_mnist}
+     & $\mathcal{L}_{\rm{LLL}}$ vs $\mathcal{L}_{\rm{ML}}$ & $1.000$ ($-0.07$) & $1.000$ ($+0.38$) & $1.000$ ($+0.08$) & $1.000$ ($+0.64$) & $1.000$ ($+0.22$) & $1.000$ ($+0.11$) \\
+     & $\mathcal{L}_{\rm{LLL}}$ vs $\mathcal{L}_{\rm{DL}}$ & $1.000$ ($-0.03$) & $1.000$ ($-0.04$) & $1.000$ ($-0.09$) & $1.000$ ($-0.06$) & $1.000$ ($-0.15$) & $1.000$ ($-0.26$) \\
+     & $\mathcal{L}_{\rm{DL}}$ vs $\mathcal{L}_{\rm{ML}}$ & $1.000$ ($-0.09$) & $1.000$ ($+0.35$) & $1.000$ ($+0.14$) & $1.000$ ($+0.39$) & $1.000$ ($+0.14$) & $1.000$ ($+0.35$) \\
+     & $\mathcal{L}_{\rm{KTA}}$ vs $\mathcal{L}_{\rm{DL}}$ & $1.000$ ($+0.22$) & $1.000$ ($+0.01$) & $1.000$ ($+0.47$) & $1.000$ ($-0.29$) & $1.000$ ($-0.14$) & $1.000$ ($+0.22$) \\
+     & $\mathcal{L}_{\rm{KTA}}$ vs $\mathcal{L}_{\rm{ML}}$ & $1.000$ ($+0.15$) & $1.000$ ($+0.39$) & $0.303$ ($+0.76$) & $1.000$ ($+0.01$) & $1.000$ ($+0.00$) & $1.000$ ($+0.57$) \\
+     & $\mathcal{L}_{\rm{KTA}}$ vs $\mathcal{L}_{\rm{LLL}}$ & $1.000$ ($+0.32$) & $1.000$ ($+0.13$) & $1.000$ ($+0.60$) & $1.000$ ($-0.35$) & $1.000$ ($-0.08$) & $1.000$ ($+0.64$) \\
+    \bottomrule
+    \end{tabular}
+    }
+\end{table*}

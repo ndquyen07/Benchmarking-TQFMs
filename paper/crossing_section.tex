@@ -1,0 +1,125 @@
+% Quantitative analysis of trajectory crossing, to follow the discussion of Fig. 6 in Sec. V.3.
+% Sources of the numbers (runs 1-20 unless stated otherwise):
+%   experiment/trajectory_crossing.ipynb  -> rates, McNemar tests, choice of tau, sensitivity, accuracy by state
+%                                            (data/trajectory_crossing_runs1-20_summary.csv, data/trajectory_crossing.csv)
+%   experiment/overlap_trajectory.ipynb   -> example run (circles, #Layers = 1, run 19; data/traces/)
+%   experiment/gradient_crossing.ipynb, src/param_shift.py -> gradient norms of the example run
+% "30 additional runs" = runs 21-50, generated like runs 1-20 (seeded initial parameters).
+% Eq. (11) is the fidelity of Sec. II.4; replace by its \label if it has one.
+
+\paragraph{Quantifying trajectory crossing.}
+To measure how often trajectory crossing occurs, we track the inter-class overlap
+\begin{equation}
+  F(t) = \max_{a<b} \mathcal{F}\big(\rho_a(t), \rho_b(t)\big),
+  \label{eq:cross_overlap}
+\end{equation}
+where $\rho_a(t)$ is the density matrix of class $a$, i.e.\ the average of the embedded training states of that
+class after the $t$-th loss evaluation, and $\mathcal{F}$ is the fidelity of Eq.~(11). For moons and circles the
+maximum runs over a single pair of classes; for gaussian it runs over the three pairs. We evaluate $F(t)$ along the
+optimizer path, i.e.\ at the loss evaluations that improve on the best loss found so far, so that the trial points
+with which COBYLA probes the landscape are not counted as moves of the embedding.
+
+All losses of a run start from the same initial parameters and therefore share the initial overlap $F(0)$, the
+overlap of the untrained feature map. We call the region $F(t) > F(0) + \tau$ the \emph{crossing region}: there,
+the classes have moved towards each other until they overlap more than before training. A run is classified as
+\begin{itemize}
+  \item \emph{crossing} if it enters the crossing region at some point, $\max_t F(t) > F(0) + \tau$;
+  \item \emph{trapped} if training ends inside the crossing region, $F_{\rm end} > F(0) + \tau$;
+  \item \emph{escaped} if it enters the crossing region but has left it by the end of training,
+        $F_{\rm end} \le F(0) + \tau$.
+\end{itemize}
+A rise of the overlap that stays below $F(0) + \tau$ is not counted as a crossing, because the classes then remain
+further apart than in the untrained feature map.
+
+The margin $\tau$ separates a crossing from fluctuations of the overlap. We choose it from the symptom described in
+Sec.~III, a drop of the training accuracy early in training. Among the $\mathcal{L}_{\rm{ML}}$ and
+$\mathcal{L}_{\rm{LLL}}$ runs with \#Layers $\le 2$, the threshold on the overlap rise $\max_t F(t) - F(0)$ that best
+separates the runs whose training accuracy at the first checkpoint (after 100 loss evaluations) is below its initial
+value from the others is $\tau = 0.02$ (Youden index $J = 0.37$; the area under the ROC curve of the overlap rise is
+$0.74$). On 30 additional runs that were not used for this choice, the relation is weaker ($J = 0.19$, area under the
+curve $0.63$): an overlap rise accompanies the accuracy drop, but does not predict it reliably for an individual run.
+Since $J$ changes little for $\tau$ between 0.01 and 0.05, we also report how the results depend on $\tau$. As a
+check, the target-free $\mathcal{L}_{\rm{DL}}$ enters the crossing region in 6\% of its runs with \#Layers $\le 2$.
+
+\begin{table}[t]
+    \centering
+    \caption{Trajectory-crossing states, pooled over the three datasets (60 runs per loss and \#Layers). Crossing:
+    share of runs whose inter-class overlap rises more than $\tau = 0.02$ above its initial value. Escaped: share of
+    the crossing runs whose overlap ends within $\tau$ of its initial value. Trapped: share of runs whose overlap
+    ends more than $\tau$ above its initial value. $p$: exact McNemar test, $\mathcal{L}_{\rm{ML}}$ vs
+    $\mathcal{L}_{\rm{LLL}}$, paired by run.}
+    \label{tab:crossing}
+    \resizebox{\linewidth}{!}{
+    \begin{tabular}{llccccc}
+    \toprule
+    \textbf{\#Layers} & \textbf{Loss} & \textbf{Crossing} & \textbf{Escaped} & \textbf{Trapped} & $p$ (crossing) & $p$ (trapped) \\
+    \midrule
+    \multirow{3}{*}{1} & $\mathcal{L}_{\rm{DL}}$ & 5\% & 100\% & 0\% &  &  \\
+     & $\mathcal{L}_{\rm{ML}}$ & 57\% & 59\% & 23\% &  &  \\
+     & $\mathcal{L}_{\rm{LLL}}$ & 43\% & 65\% & 15\% & 0.021 & 0.302 \\
+    \midrule
+    \multirow{3}{*}{2} & $\mathcal{L}_{\rm{DL}}$ & 7\% & 100\% & 0\% &  &  \\
+     & $\mathcal{L}_{\rm{ML}}$ & 60\% & 89\% & 7\% &  &  \\
+     & $\mathcal{L}_{\rm{LLL}}$ & 58\% & 94\% & 3\% & 1.000 & 0.688 \\
+    \midrule
+    \multirow{3}{*}{3} & $\mathcal{L}_{\rm{DL}}$ & 0\% & -- & 0\% &  &  \\
+     & $\mathcal{L}_{\rm{ML}}$ & 42\% & 100\% & 0\% &  &  \\
+     & $\mathcal{L}_{\rm{LLL}}$ & 42\% & 100\% & 0\% & 1.000 & 1.000 \\
+    \midrule
+    \multirow{3}{*}{4} & $\mathcal{L}_{\rm{DL}}$ & 8\% & 100\% & 0\% &  &  \\
+     & $\mathcal{L}_{\rm{ML}}$ & 47\% & 100\% & 0\% &  &  \\
+     & $\mathcal{L}_{\rm{LLL}}$ & 42\% & 100\% & 0\% & 0.664 & 1.000 \\
+    \midrule
+    \multirow{3}{*}{5} & $\mathcal{L}_{\rm{DL}}$ & 10\% & 100\% & 0\% &  &  \\
+     & $\mathcal{L}_{\rm{ML}}$ & 38\% & 100\% & 0\% &  &  \\
+     & $\mathcal{L}_{\rm{LLL}}$ & 48\% & 100\% & 0\% & 0.146 & 1.000 \\
+    \midrule
+    \multirow{3}{*}{6} & $\mathcal{L}_{\rm{DL}}$ & 2\% & 100\% & 0\% &  &  \\
+     & $\mathcal{L}_{\rm{ML}}$ & 43\% & 100\% & 0\% &  &  \\
+     & $\mathcal{L}_{\rm{LLL}}$ & 35\% & 100\% & 0\% & 0.302 & 1.000 \\
+    \bottomrule
+    \end{tabular}
+    }
+\end{table}
+
+Table~\ref{tab:crossing} lists the share of runs in each state. Three observations stand out. First, crossing is
+specific to the fixed-target losses: $\mathcal{L}_{\rm{ML}}$ and $\mathcal{L}_{\rm{LLL}}$ enter the crossing region in
+35--60\% of the runs at every depth, whereas $\mathcal{L}_{\rm{DL}}$ does so in at most 10\% and always escapes.
+Second, trapping is a problem of shallow circuits. At \#Layers $= 1$, 23\% of the $\mathcal{L}_{\rm{ML}}$ runs and
+15\% of the $\mathcal{L}_{\rm{LLL}}$ runs end inside the crossing region, at \#Layers $= 2$ 7\% and 3\%, and from
+\#Layers $= 3$ on every crossing run escapes. Trapped runs end with a lower training accuracy than they started with
+(on average $-0.19$ for $\mathcal{L}_{\rm{ML}}$ and $-0.16$ for $\mathcal{L}_{\rm{LLL}}$ at \#Layers $= 1$) and have
+the lowest mean test accuracy of the three states. Third, at \#Layers $= 1$, $\mathcal{L}_{\rm{LLL}}$ enters the
+crossing region less often than $\mathcal{L}_{\rm{ML}}$: 43\% vs.\ 57\% of the runs, and in 9 of the 10 runs in which
+only one of the two losses crosses, it is $\mathcal{L}_{\rm{ML}}$ ($p = 0.021$). The difference replicates in the 30
+additional runs (42\% vs.\ 57\%, $p = 0.007$) and has the same sign for every $\tau$ between 0.01 and 0.10, although
+with 20 runs it is significant only at $\tau = 0.02$ ($p = 0.070$ at $\tau = 0.03$). It comes mostly from the gaussian
+dataset (20\% vs.\ 50\%, $p = 0.031$); for moons and circles alone it is not significant. Once a run has entered the
+crossing region, $\mathcal{L}_{\rm{LLL}}$ does not escape it more often than $\mathcal{L}_{\rm{ML}}$ (65\% vs.\ 59\% of
+the crossing runs; $p = 0.30$ for the trapped runs), and for \#Layers $\ge 2$ the two losses do not differ.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.49\linewidth]{overlap_trajectory_circles_L1_run19_overlap.pdf}\hfill
+    \includegraphics[width=0.49\linewidth]{overlap_trajectory_circles_L1_run19_train_accuracy.pdf}
+    \caption{Trajectory crossing in one run (circles, \#Layers $= 1$, run 19) for the three losses, which start from the
+    same initial parameters. Left: inter-class overlap $F(t)$, Eq.~\eqref{eq:cross_overlap}; the dashed line marks the
+    edge of the crossing region, $F(0) + \tau$. Right: training accuracy. Full lines: optimizer path; pale lines: all
+    loss evaluations. A dot marks where COBYLA stopped: $\mathcal{L}_{\rm{ML}}$ and $\mathcal{L}_{\rm{LLL}}$ converged
+    after 911 and 1120 loss evaluations, $\mathcal{L}_{\rm{DL}}$ used the full budget of 2000.}
+    \label{fig:crossing_run}
+\end{figure}
+
+Figure~\ref{fig:crossing_run} shows one of the trapped runs, rerun with the training accuracy recorded at every loss
+evaluation (the rerun reproduces the stored run exactly). The three losses start from the same overlap,
+$F(0) = 0.844$, and the same training accuracy, 0.90. With $\mathcal{L}_{\rm{ML}}$, the overlap first decreases, but
+after 96 loss evaluations it enters the crossing region while the loss keeps decreasing (from 0.387 to 0.372 within
+three evaluations), and at the same evaluation the training accuracy drops from 0.95 to 0.85. The optimization then
+converges inside the crossing region, with an overlap of 0.87 and a training accuracy of 0.74; the gradient norm at
+the final parameters is $9 \times 10^{-6}$, compared with $0.22$ at the start. From the same initial parameters,
+$\mathcal{L}_{\rm{LLL}}$ and $\mathcal{L}_{\rm{DL}}$ lower the overlap steadily, to 0.64 and 0.53, and reach a training
+accuracy of 0.96.
+
+These statistics refer to optimization with COBYLA. They support two statements of Sec.~III: crossing arises with
+fixed targets, and it can stall the optimization of shallow circuits. They do not show that the logarithmic loss helps
+a run to escape a crossing; its advantage is that fewer runs enter the crossing region at \#Layers $= 1$.

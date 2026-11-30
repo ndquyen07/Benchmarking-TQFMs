@@ -217,6 +217,7 @@ def plot_metrics(tqfm : TrainableQuantumFeatureMap):
     ax2.set_ylabel('Cross-overlap', fontsize=12)
     ax2.set_title('Pairwise Cross-overlaps', fontsize=14, fontweight='bold')
     ax2.grid(True, alpha=0.3)
+    # ax2.set_xscale('log')
     ax2.legend()
     
     # Plot pairwise distances
@@ -228,6 +229,7 @@ def plot_metrics(tqfm : TrainableQuantumFeatureMap):
     ax3.set_ylabel('Trace Distance', fontsize=12)
     ax3.set_title('Pairwise Trace Distances', fontsize=14, fontweight='bold')
     ax3.grid(True, alpha=0.3)
+    # ax3.set_xscale('log')
     ax3.legend()
     
     plt.tight_layout()

@@ -14,7 +14,7 @@ We compare three loss functions for training the circuit:
 
 Here $M$ is the number of training samples. The experiments use three scikit-learn datasets (circles, moons and a 3-class Gaussian) on 2 qubits with the EfficientSU2 ansatz, at depths 1–6, with and without simulated noise.
 
-The code simulates circuits with measurement shots (Qiskit Aer). The paper's noiseless results were computed with exact statevector simulation.
+By default the code simulates circuits exactly (statevector), as for the paper's noiseless results. With `--shots N` every quantity used in training is estimated from N measurement shots (Qiskit Aer), optionally with a noise model.
 
 ## Installation
 
@@ -30,6 +30,7 @@ Developed with Python 3.13 and Qiskit 1.4.
 
 ```
 src/          feature map, loss functions, quantum kernel, SVM
+              (exact: feature_map.py; shot-based: feature_map_shots.py, shot_simulation.py)
 hpc/          training scripts and SLURM job files
 experiment/   analysis notebooks and plotting script
 ```
@@ -47,12 +48,13 @@ python -c "import os, numpy as np; os.makedirs('init_theta', exist_ok=True); np.
 ```bash
 cd hpc
 python parallel_losses_moon_from_Eff.py --run_id 1 --depth 2 --ansatz EfficientSU2 \
-    --maxiter 2000 --shots 1024 --n_train 100 --n_val 50 --n_test 100 \
+    --maxiter 2000 --n_train 100 --n_val 50 --n_test 100 \
     --results_dir ../results_moon --init_theta_source_dir ../init_theta
 ```
 
 - **Other datasets:** use `parallel_losses_circle_from_Eff.py` or `parallel_losses_gauss_3class_from_Eff.py`.
-- **Noise:** add `--depol_1q 0.001 --depol_2q 0.01 --readout_error 0.01`.
+- **Shots:** add `--shots 1024`. Shot-based training is much slower, above all for `hilbert_schmidt`, which needs $O(M^2)$ inversion tests per step; `--losses log_likelihood_macro` trains a single loss.
+- **Noise:** add `--depol_1q 0.001 --depol_2q 0.01 --readout_error 0.01` (requires `--shots`).
 - **SLURM cluster:** run `sbatch run_tqfm_moon.sh` from `hpc/`, after editing the paths in the script.
 
 Each run saves a trained model (`.pkl`) for each loss and a JSON file with the train and test accuracies to `--results_dir`.
