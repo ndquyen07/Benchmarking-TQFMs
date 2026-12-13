@@ -4,13 +4,14 @@ Code for the paper [Benchmarking loss functions for trainable quantum feature ma
 
 A trainable quantum feature map (TQFM) is a parametrized quantum circuit that encodes classical data into quantum states. We train the circuit so that each class maps to well-separated states, then use the resulting quantum kernel $K(x, x') = |\langle\psi(x)|\psi(x')\rangle|^2$ in a classical SVM.
 
-We compare three loss functions for training the circuit:
+We compare four loss functions for training the circuit:
 
 | Loss | Name in code | Cost per step |
 |---|---|---|
 | Distance Loss (DL) | `hilbert_schmidt` | $O(M^2)$ |
 | Measurement Loss (ML) | `pre_determine_inner` | $O(M)$ |
 | Log-Likelihood Loss (LLL) | `log_likelihood_macro` | $O(M)$ |
+| Kernel Target Alignment (KTA) | `kernel_target_alignment` | $O(M^2)$ |
 
 Here $M$ is the number of training samples. The experiments use three scikit-learn datasets (circles, moons and a 3-class Gaussian) on 2 qubits with the EfficientSU2 ansatz, at depths 1–6, with and without simulated noise.
 
@@ -19,8 +20,8 @@ By default the code simulates circuits exactly (statevector), as for the paper's
 ## Installation
 
 ```bash
-git clone https://github.com/ndquyen07/Quantum-Feature-Map.git
-cd Quantum-Feature-Map
+git clone https://github.com/ndquyen07/Benchmarking-TQFMs.git
+cd Benchmarking-TQFMs
 pip install -r requirements.txt
 ```
 
@@ -37,13 +38,13 @@ experiment/   analysis notebooks and plotting script
 
 ## Usage
 
-**1. Create the initial parameters.** Every run starts from a saved file `shared_init_theta_depth{D}_ansatz{A}_run{R}.npy`, shared by all three losses so they are compared fairly. For EfficientSU2 on 2 qubits it holds $8(D+1)$ values, which is 24 for depth 2. From the repository root:
+**1. Create the initial parameters.** Every run starts from a saved file `shared_init_theta_depth{D}_ansatz{A}_run{R}.npy`, shared by all losses so they are compared fairly. For EfficientSU2 on 2 qubits it holds $8(D+1)$ values, which is 24 for depth 2. From the repository root:
 
 ```bash
 python -c "import os, numpy as np; os.makedirs('init_theta', exist_ok=True); np.save('init_theta/shared_init_theta_depth2_ansatzEfficientSU2_run1.npy', np.random.uniform(-np.pi, np.pi, 24))"
 ```
 
-**2. Train.** This trains all three losses in parallel on the moons dataset:
+**2. Train.** This trains DL, ML and LLL in parallel on the moons dataset:
 
 ```bash
 cd hpc
@@ -53,6 +54,7 @@ python parallel_losses_moon_from_Eff.py --run_id 1 --depth 2 --ansatz EfficientS
 ```
 
 - **Other datasets:** use `parallel_losses_circle_from_Eff.py` or `parallel_losses_gauss_3class_from_Eff.py`.
+- **KTA:** use the matching `_kta_` script, e.g. `parallel_losses_moon_kta_from_Eff.py`.
 - **Shots:** add `--shots 1024`. Shot-based training is much slower, above all for `hilbert_schmidt`, which needs $O(M^2)$ inversion tests per step; `--losses log_likelihood_macro` trains a single loss.
 - **Noise:** add `--depol_1q 0.001 --depol_2q 0.01 --readout_error 0.01` (requires `--shots`).
 - **SLURM cluster:** run `sbatch run_tqfm_moon.sh` from `hpc/`, after editing the paths in the script.
